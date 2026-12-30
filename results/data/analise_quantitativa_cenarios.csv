@@ -1,0 +1,4 @@
+Cenario,Saldo_Ar_W,Saldo_Liquido_W,Taxa_Ar_C_min,Taxa_Liquido_C_min,Temperatura_Final_Ar_C,Temperatura_Final_Liquido_C,Variacao_Ar_C,Variacao_Liquido_C
+Refrigeracao superior,-23860,-16120,-0.329740187949143,-0.462775119617225,4.2155887230504,3.63349282296993,-19.7844112769496,-27.7665071770301
+Equilibrio termico,0,0,0,0,24,31.4,0,0
+Refrigeracao insuficiente,23864,16120,0.3297954671089,0.462775119617225,43.7877280265312,59.1665071770397,19.7877280265312,27.7665071770397
