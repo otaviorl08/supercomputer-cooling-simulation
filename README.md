@@ -57,61 +57,65 @@ O modelo considera dois volumes de controle térmicos:
 
 Cada volume é representado por uma temperatura média uniforme. Essa hipótese caracteriza um modelo concentrado (*lumped parameter model*).
 
+
 ### 3.2 Conservação de energia
 
 Para o volume de controle do ar:
 
-\[
-C_A\frac{dT_A}{dt}=\dot Q_A-\dot Q_{ref,A}
-\]
+$$
+C_A \frac{dT_A}{dt} = \dot{Q}_A - \dot{Q}_{ref,A}
+$$
 
 Para o volume de controle do líquido:
 
-\[
-C_L\frac{dT_L}{dt}=\dot Q_L-\dot Q_{ref,L}
-\]
+$$
+C_L \frac{dT_L}{dt} = \dot{Q}_L - \dot{Q}_{ref,L}
+$$
 
 Em que:
 
-- \(C_A\), \(C_L\): capacidades térmicas dos volumes, em J/K;
-- \(T_A\), \(T_L\): temperaturas médias, em °C;
-- \(\dot Q_A\), \(\dot Q_L\): cargas térmicas, em W;
-- \(\dot Q_{ref,A}\), \(\dot Q_{ref,L}\): taxas de remoção de calor, em W;
-- \(t\): tempo, em segundos.
+- $C_A$, $C_L$: capacidades térmicas dos volumes, em J/K;
+- $T_A$, $T_L$: temperaturas médias, em °C;
+- $\dot{Q}_A$, $\dot{Q}_L$: cargas térmicas, em W;
+- $\dot{Q}_{ref,A}$, $\dot{Q}_{ref,L}$: taxas de remoção de calor, em W;
+- $t$: tempo, em segundos.
 
 As capacidades térmicas são calculadas por:
 
-\[
-C=m c_p
-\]
+$$
+C = m c_p
+$$
 
 ### 3.3 Controle proporcional
 
 A solicitação de refrigeração de cada circuito é calculada por um controlador proporcional:
 
-\[
-e_i=T_i-T_{i,set}
-\]
+$$
+e_i = T_i - T_{i,set}
+$$
 
-\[
-\dot Q_{sol,i}=\max(0,K_{p,i}e_i)
-\]
+$$
+\dot{Q}_{sol,i} = \max(0, K_{p,i} e_i)
+$$
 
-Em que \(e_i\) é o desvio em relação à temperatura de referência, \(T_{i,set}\) é o setpoint e \(K_{p,i}\) é o ganho proporcional.
+Em que $e_i$ é o desvio em relação à temperatura de referência, $T_{i,set}$ é o setpoint e $K_{p,i}$ é o ganho proporcional.
 
 O controlador utilizado é proporcional puro. Portanto, pode existir erro permanente em regime, dependendo da carga térmica e dos parâmetros adotados.
+
 
 ### 3.4 Arquitetura dedicada
 
 Na arquitetura dedicada, cada circuito possui seu próprio limite de capacidade:
 
-\[
-\dot Q_{ref,A,ded}=\min(\dot Q_{sol,A},143{,}18\ \text{kW})
-\]
+$$
+\dot{Q}_{ref,A,ded} =
+\min(\dot{Q}_{sol,A}, 143.18 \text{ kW})
+$$
 
-\[
-\dot Q_{ref,L,ded}=\min(\dot Q_{sol,L},96{,}72\ \text{kW})
-\]
+$$
+\dot{Q}_{ref,L,ded} =
+\min(\dot{Q}_{sol,L}, 96.72 \text{ kW})
+$$
 
 A capacidade total instalada é de 239,90 kW.
 
