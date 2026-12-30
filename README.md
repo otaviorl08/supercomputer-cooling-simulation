@@ -226,19 +226,65 @@ Os resultados mostram respostas próximas para esse perfil específico de carga.
 
 ## 7. Visualização científica e interface
 
-A etapa de visualização inclui:
+A etapa de visualização científica foi desenvolvida para facilitar a interpretação dos resultados obtidos pelo modelo matemático e permitir a comparação do comportamento térmico entre as arquiteturas de refrigeração dedicada e compartilhada.
+
+A visualização inclui:
 
 - Gráficos de cargas térmicas e respostas de temperatura.
 - Indicadores de desempenho térmico.
 - Comparação entre temperaturas máximas, médias e diferenças entre arquiteturas.
 - Animação da evolução temporal das temperaturas.
 
-A interface foi desenvolvida no MATLAB App Designer e está disponível em:
+Os resultados gráficos e os dados gerados pelas simulações estão organizados no diretório `results/`, incluindo figuras, arquivos CSV e animações.
+
+### 7.1 Animação da evolução térmica
+
+Foi desenvolvida uma animação para representar a evolução temporal das temperaturas dos circuitos de ar e líquido ao longo da simulação, permitindo acompanhar visualmente a resposta térmica do sistema.
+
+Arquivo: `results/animations/animacao_evolucao_temperaturas.gif`
+
+### 7.2 Interface interativa – MATLAB App Designer
+
+Foi desenvolvido um aplicativo interativo utilizando MATLAB App Designer, permitindo configurar as cargas térmicas dos circuitos de ar e líquido, definir as temperaturas-alvo, executar as simulações e comparar os resultados das arquiteturas de refrigeração dedicada e compartilhada.
+
+A implementação inicial da interface utiliza o método de Euler explícito para integração numérica das equações diferenciais.
+
+O aplicativo foi avaliado em três cenários operacionais, com diferentes condições de carga térmica:
+
+#### Cenário 1 – Operação normal
+
+- Carga térmica do ar: 120 kW.
+- Carga térmica do líquido: 80 kW.
+- Carga térmica total: 200 kW.
+- Status operacional: Operação normal.
+
+![Cenário 1 - Operação normal](results/figures/app_cenario_1_operacao_normal.png)
+
+#### Cenário 2 – Sobrecarga localizada
+
+- Carga térmica do ar: 150 kW.
+- Carga térmica do líquido: 80 kW.
+- Carga térmica total: 230 kW.
+- Status operacional: Sobrecarga localizada.
+
+Neste cenário, a arquitetura dedicada apresenta limitação de capacidade no circuito de ar, enquanto a arquitetura compartilhada consegue redistribuir a capacidade disponível e atender à solicitação total.
+
+![Cenário 2 - Sobrecarga localizada](results/figures/app_cenario_2_sobrecarga_localizada.png)
+
+#### Cenário 3 – Sobrecarga total
+
+- Carga térmica do ar: 180 kW.
+- Carga térmica do líquido: 100 kW.
+- Carga térmica total: 280 kW.
+- Status operacional: Sobrecarga total.
+
+Neste cenário, a carga térmica total ultrapassa a capacidade instalada de 239,90 kW, resultando em insuficiência de refrigeração nas duas arquiteturas. A distribuição de capacidade da arquitetura compartilhada produz respostas térmicas diferentes entre os circuitos.
+
+![Cenário 3 - Sobrecarga total](results/figures/app_cenario_3_sobrecarga_total.png)
+
+O aplicativo está disponível em:
 
 `app/SimuladorRefrigeracao.mlapp`
-
-A interface permite configurar e executar cenários de simulação e visualizar os resultados térmicos. A implementação inicial da interface utiliza Euler explícito.
-
 ## 8. Estrutura do repositório
 
 ```text
